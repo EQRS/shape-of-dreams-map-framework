@@ -1,0 +1,19 @@
+{
+  "note": "W10 MapFramework room manifest (M1-B). 地图包: maps/<mapId>/{*.bundle, manifest.json} 由插件扫描，manifest 里的 scenePath 会自动进入 room 检测集合；sceneNames / scenePrefixes 是可选补充（用于未带 manifest 的旧 bundle）；当 maps/ 下没有任何 manifest 时，bundles 作为遗留扁平布局（maps/room_room, maps/room_min）的回退列表。",
+  "sceneNames": [
+    "Room_Min_Room",
+    "Room_Min_01"
+  ],
+  "scenePrefixes": [
+    "Room_Min_"
+  ],
+  "bundles": [
+    "maps/room_room",
+    "maps/room_min"
+  ],
+  "bundleScenes": [
+    "Assets/Scenes/Room_Min_Room.unity",
+    "Assets/Scenes/Room_Min_01.unity"
+  ],
+  "packagesDir": "maps"
+}
