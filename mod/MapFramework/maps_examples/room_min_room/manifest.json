@@ -1,0 +1,23 @@
+{
+  "$schema": "https://w10.local/schemas/map-manifest.v1.json",
+  "schemaVersion": 1,
+  "mapId": "room_min_room",
+  "displayName": "试作房 · Room_Min_Room（森林战斗）",
+  "scenePath": "Assets/Scenes/Room_Min_Room.unity",
+  "sceneName": "Room_Min_Room",
+  "bundle": "room_room.bundle",
+  "bundleSize": 109380,
+  "bundleSha256": "dc2b83ca3a72ba492b0359d3693dacfadf687c5ec5f40cac2e0943783b70588d",
+  "attach": {
+    "mode": "sceneName",
+    "sceneName": "Room_Forest_Boss_0",
+    "roomType": "boss"
+  },
+  "autoTravel": false,
+  "enabledByDefault": false,
+  "mapSetHash": "sha256:b172320dec693b9848e5db78ad4339ffbed24c35705c694e86ac5a96dc160b67",
+  "createdBy": "W10 M0 (t15-t21, engineer2)",
+  "createdAt": "2026-12-15",
+  "notes": "B2 直挂官方 Room 组件的试作房；Room 根对象 inactive + sceneId 1515847681/1515847682；NavMeshData pid 1；UI Camera clearFlags 4(Nothing) depth 10 mask 32。M1-D(t26)起 attach.mode=sceneName 按原房间名挂到 Room_Forest_Boss_0（开局地图的 Boss 节点，nodeIndex 随种子变化；原 nodeIndex=1 不保证是 Boss 节点）。M1-E(t27)：加 attach.roomType=boss —— 该局没有 Room_Forest_Boss_0 时按节点类型（type=ExitBoss）回退，但仅当 Boss 房属于同一房间池前缀 Room_Forest_（LavaLand 等其他 zone 的 Boss 不会命中）；两包共指同一节点时本包按 scan 顺序（room_min_01 在前）成为主写者，另一包只在玩家走进该节点时生效。 M1-F(t28)：本包作为 Shrine 试炼房 —— 因 attach 到 boss 节点，官方 RoomRewards 不会自动生成 Shrine（RoomRewards.cs:85-97 仅 Combat 节点、非 isRevisit），改由 MapFrameworkPlugin.EnsureShrineRewards 在服务端注入 Shrine_Memory（isLocked=true + Room.onRoomClear 解锁监听器，镜像 RoomRewards.cs:208-220）；诊断日志前缀 \"[MapFw] shrinediag\" 打印 isLocked/isRevisit/didClearRoom/clearListeners/riftIsLocked 等 T1-T4 字段。",
+  "shrineRoom": true
+}
