@@ -1,0 +1,31 @@
+{
+  "$schema": "https://w10.local/schemas/map-manifest.v1.json",
+  "schemaVersion": 1,
+  "mapId": "room_template",
+  "displayName": "模板房 · Room_Template（最小战斗房）",
+  "scenePath": "Assets/Templates/Room_Template/Room_Template.unity",
+  "sceneName": "Room_Template",
+  "bundle": "room_template.bundle",
+  "bundleSize": 108912,
+  "bundleSha256": "9072d66a7a9940b40614e456a8918489d67129a26ac64ba1cada5cd2611ecc9b",
+  "attach": {
+    "mode": "sceneName",
+    "sceneName": "Room_Forest_Start_0",
+    "roomType": "start"
+  },
+  "autoTravel": false,
+  "enabledByDefault": false,
+  "mapSetHash": "sha256:11a557ccc0d739109618d955551f6a4c142592fff4e764e645cf1dcd23acc594",
+  "createdBy": "W10 M1-C exporter (t24, researcher2)",
+  "createdAt": "2026-12-15",
+  "notes": "M1-C 模板房：Ground 36x36 + RoomRoot(Room 7 组件 + NetworkIdentity 0x5A5B0001) + Section 0/Section Last + Room_HeroSpawnPos + Map_Rift_RoomExit(6 fx + Collider layer14 + Portal Body, 0x5A5B0002) + DewCamera + UI Camera(depth 10/Nothing/32) + Main Camera + NavMeshSurface 已烘焙。 M1-G(t30)：attach 改为新语义 sceneName=Room_Forest_Start_0（起始房，进局必到；原 nodeIndex=1 是旧语义且 nodeIndex 随种子变化，不保证是起始房）；不与 room_min_room（Boss 节点）抢节点。本包无 shrineRoom（不注入神龛）。",
+  "w10": {
+    "exportTool": "BuildRoomB2Export.cs (Unity 6000.0.7f1)",
+    "unityVersion": "6000.0.7f1",
+    "sceneSha256": "3fa05f482201c998923f491ce187094887227a64467b947f3807731924a98941",
+    "sceneBytes": 751692,
+    "sceneIdRoom": 1515913217,
+    "sceneIdRift": 1515913218,
+    "sections": 2
+  }
+}
