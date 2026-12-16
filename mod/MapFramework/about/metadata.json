@@ -1,0 +1,12 @@
+{
+  "id": "com.shapeofdreams.mapframework",
+  "name": "MapFramework",
+  "author": "natnat",
+  "modVer": "0.1.1",
+  "supportedGameVer": [
+    "*"
+  ],
+  "assemblies": [
+    "bin/Release/netstandard2.1/MapFramework.dll"
+  ]
+}
