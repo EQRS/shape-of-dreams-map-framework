@@ -20,3 +20,7 @@ maps/ 默认只有 enabled.json = {"enabled": []}，默认加载面为空；示�
 
 [h3]兼容与日志[/h3]
 游戏版本 Shape of Dreams r.1.4.2.1_s；supportedGameVer = ["*"]；日志前缀 [MapFw]（Player.log）：start / package / bundle loaded / register / room detected / shrine spawned 等，未启用包只出现一行 skipped。产物不可分发，仅用于个人/研究目的的自定义地图制作，请勿分发游戏本体或其资产；详细安装/启用/排错与已知限制见发布包内《安装与使用.md》《启用地图说明.md》《已知限制与红线.md》《作者快速开始.md》。
+
+
+源码与文档（开源）：https://github.com/EQRS/shape-of-dreams-map-framework
+许可：非商业（Non-Commercial），禁止商业用途。
