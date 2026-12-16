@@ -1,0 +1,22 @@
+[h2]MapFramework — 梦之形自定义地图框架[/h2]
+
+一个给《梦之形（Shape of Dreams）》用的[b]地图包运行时框架[/b]：把自制 Room 场景打成 AssetBundle、写一份 manifest.json，放进 Mods/MapFramework/maps/<mapId>/，框架就会把它挂到世界节点上，进房时用你的图替代官方房间。本体[b]不含任何地图内容[/b]，只做加载 / 挂接 / 房间修补，不修改游戏程序集，不写存档结构。
+
+[h3]默认状态：只加载框架本身[/h3]
+maps/ 默认只有 enabled.json = {"enabled": []}，默认加载面为空；示例包在 maps_examples/，框架[b]不扫描[/b]，只打一行 NOT scanned；独立数据包 Mod 里的示例包声明 enabledByDefault=false，也只打一行 skipped (not enabled …)。
+
+[h3]怎么启用示例 / 自己的地图[/h3]
+• 白名单：把 mapId 写进 [b]Mods/MapFramework/maps/enabled.json[/b]，如 {"enabled": ["room_min_room"]}（框架只读自己的 maps/enabled.json）。
+• 或将包目录复制到 Mods/MapFramework/maps/<mapId>/ 并删掉 manifest 的 enabledByDefault 字段。
+• 独立数据包 Mod：about/metadata.json 的 "assemblies": [] + maps/<mapId>/{manifest.json, *.bundle}，放进 Mods/ 根即可被扫描，不需要 DLL；随包附带 MapTemplateMod 样例。
+
+[h3]给地图作者[/h3]
+自带模板房（Mods/MapTemplateMod/maps/room_template）与校验器 tools/validate_map_package.py（41 项契约检查：Room 组件链、Rift 六件套、RoomSection 烘焙字段、NavMesh、相机约定等）。manifest 字段与挂接语义见 docs/ 内 manifest 规范，模板导出教程见 docs/ 内 M1-C 手册；python validate_map_package.py <包目录>，exit 0 = PASS。
+
+[h3]红线（发布你的地图包前请核对）[/h3]
+• 只放地图内容（manifest.json + *.bundle），不放代码（不夹带 DLL / 脚本 / 反编译源码）。
+• 不放官方资产副本（官方场景 / 预制体 / 贴图 / 音频 / 材质）。
+• 不放 M0Probe 探针 / 实验产物；不把游戏程序集当资源随包分发。
+
+[h3]兼容与日志[/h3]
+游戏版本 Shape of Dreams r.1.4.2.1_s；supportedGameVer = ["*"]；日志前缀 [MapFw]（Player.log）：start / package / bundle loaded / register / room detected / shrine spawned 等，未启用包只出现一行 skipped。产物不可分发，仅用于个人/研究目的的自定义地图制作，请勿分发游戏本体或其资产；详细安装/启用/排错与已知限制见发布包内《安装与使用.md》《启用地图说明.md》《已知限制与红线.md》《作者快速开始.md》。
