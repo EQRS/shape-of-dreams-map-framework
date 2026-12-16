@@ -1,0 +1,10 @@
+{
+  "id": "com.w10.maptemplatemod",
+  "name": "MapTemplateMod",
+  "author": "W10",
+  "modVer": "0.1.0",
+  "supportedGameVer": [
+    "*"
+  ],
+  "assemblies": []
+}
